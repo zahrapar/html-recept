@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kontakt</title>
+   <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;700&display=swap" rel="stylesheet">  
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+    <header class="recept-header"> 
+        <nav class="nav"> 
+            <div class="logo">
+            <a href="#"><img src="images/logoo.png" alt="Logo"></a>
+            </div>
+            <ul class="nav-link"> 
+                <li><a href="index.html">Alla recept</a></li>
+                <li><a href="#">Om oss</a></li>
+                <li><a href="kontakt.html">Kontakt</a></li>
+            </ul>
+            <div class="login">
+            <a href="#" class="login-btn">Logga in</a>
+            </div>
+        </nav>
+        <img src="images/Rectangle.svg" alt="Bild på pannkakor med jordgubbar och grädde serverade på tallrik" class="header-img"> 
+    </header>
+
+
+ 
+  <main  class="content u-max-width">
+
+    <h1>Kontakta oss eller skicka recept</h1>
+
+    <p class="text"> Vill du dela ett recept eller ställa en fråga. fyll i formuläret nedan då. </p>
+
+    <!-- Kontaktformulär -->
+    <form  action="#" method="POST" class="contact-form">
+
+   
+        <label for="name">Namn</label>
+        <input
+          type="text"
+          id="name"
+          name="name"
+          autocomplete="name"
+          required
+        />
+      
+
+        <label for="email">E-post</label>
+        <input
+          type="email"
+          name="email"
+          id="email"
+          required
+          autocomplete="email"
+        />
+    
+
+      
+        <label for="department">Ämne</label>
+        <select name="department" id="department">
+          <option value="" disabled selected >Välj ämne</option>
+          <option value="recipe">Skicka recept till oss</option>
+          <option value="question">Fråga oss</option>
+        
+        </select>
+   
+
+        <label for="msg">Meddelande</label>
+        <textarea name="message" id="msg" rows="5"></textarea>
+      
+        <button type="submit">Skicka</button>
+
+    </form>
+
+    <!-- Feedback knapp -->
+    <button
+      type="button"
+      class="btn"
+      onclick="document.getElementById('Modal').showModal()"
+    >
+      Ge oss feedback
+    </button>
+
+  </main>
+
+  <!-- feedback modal -->
+  <dialog id="Modal">
+
+    <form action="#"  method="POST" class="feedback-form">
+   
+    <div class="modal-btn-header">
+        <h2>Hjälp oss bli bättre</h2>
+        <button
+        type="button"
+        onclick="document.getElementById('Modal').close()"
+        aria-label="Stäng"
+        >
+        ✕
+        </button>
+    </div>
+    
+
+        <label for="email">E-post</label>
+        <input
+          type="email"
+          name="email"
+          id="email"
+          required
+          autocomplete="email"
+          placeholder="epost@exemple.com"
+          aria-describedby="help"
+        />
+      <p id="help">
+       Vi delar inte din e-post och använder den bara för feedback.
+      </p>
+      
+      <label for="visit-date">När besökte du oss?</label>
+      <input type="date" id="visit-date" name="visit_date" />
+
+      <label for="rating">Hur nöjd är du? (0–10)</label>
+      <input
+        type="range"
+        id="rating"
+        name="rating"
+        min="0"
+        max="10"
+        step="1"
+        list="rating-marks"
+      />
+
+      <datalist id="rating-marks">
+        <option value="0"></option>
+        <option value="5"></option>
+        <option value="10"></option>
+      </datalist>
+
+      <fieldset>
+        <legend>Rekommendera oss till andra?</legend>
+        <label>
+          <input type="radio" name="recommend" value="yes" />
+          Ja
+        </label>
+        <label>
+          <input type="radio" name="recommend" value="no" />
+          Nej
+        </label>
+      </fieldset>
+
+
+       <fieldset>
+        <legend>Hur hittade du oss?</legend>
+        <label>
+          <input type="checkbox" name="source" value="google" />
+          Google
+        </label>
+        <label>
+          <input type="checkbox" name="source" value="social" />
+          Sociala medier
+        </label>
+        <label>
+          <input type="checkbox" name="source" value="friends" />
+          Vänner
+        </label>
+      </fieldset>
+
+      <label for="comments">Kommentar</label>
+      <textarea id="comments" name="comments" rows="4"></textarea>
+
+      <button type="submit">Skicka feedback</button>
+
+    </form>
+  </dialog>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <p>&copy; 2025 Receptsidan</p>
+  </footer>
+
+</body>
+</html>
